@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><title>Admin Login - ReuseLab</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>ReuseLab</h1><p>Administrator Login</p></header><main><h2>Admin Login</h2>
+<form id="form"><input type="email" name="email" placeholder="Admin email" required><input type="password" name="password" placeholder="Admin password" required><button>Login as Admin</button></form>
+<p><a href="login.html">Student login</a> | <a href="index.html">Home</a></p></main>
+<script>document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();try{const r=await fetch('/admin-login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.currentTarget))});const d=await r.json();alert(d.message);if(d.success)location.href='admin.html';}catch(x){alert('Could not login.');}});</script></body></html>

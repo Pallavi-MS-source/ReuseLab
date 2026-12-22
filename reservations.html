@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><title>My Bookings - ReuseLab</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>ReuseLab</h1><p>My Component Booking Requests</p></header><main style="max-width:1000px"><h2>My Bookings</h2><div id="bookingList">Loading...</div><p><a href="components.html">Browse Components</a> | <a href="index.html">Home</a></p></main>
+<script>
+async function load(){const box=document.getElementById('bookingList'),r=await fetch('/api/reservations');if(r.status===401){box.textContent='Please login as a student to view your bookings.';return;}const rows=await r.json();if(!rows.length){box.textContent='No booking requests yet.';return;}box.innerHTML='<table><tr><th>Component</th><th>Category</th><th>Quantity</th><th>Booking date</th><th>Expected return</th><th>Status</th></tr>'+rows.map(x=>`<tr><td>${esc(x.component_name)}</td><td>${esc(x.category)}</td><td>${x.quantity}</td><td>${date(x.borrow_date)}</td><td>${date(x.return_date)}</td><td>${esc(x.status)}</td></tr>`).join('')+'</table>';}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function date(v){return String(v||'').slice(0,10);}load().catch(()=>document.getElementById('bookingList').textContent='Could not load bookings.');
+</script></body></html>

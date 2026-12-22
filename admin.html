@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><title>Admin Dashboard - ReuseLab</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>ReuseLab Admin</h1><p>Inventory and Booking Management</p></header><main style="max-width:1100px">
+<p><a href="index.html">Home</a> | <a href="add-component.html">Add Component</a> | <a href="#" id="logout">Logout</a></p>
+<h2>Booking Requests and Returns</h2><p>Approve requests, record collection, and confirm physical returns here.</p>
+<div id="rows">Loading...</div></main>
+<script>
+async function load(){const r=await fetch('/api/admin/reservations');if(r.status===401||r.status===403){alert('Admin login required.');location.href='admin-login.html';return;}const data=await r.json(),box=document.getElementById('rows');if(!data.length){box.textContent='No booking requests yet.';return;}
+box.innerHTML='<table><thead><tr><th>Student</th><th>Component</th><th>Qty</th><th>Booking date</th><th>Return date</th><th>Status</th><th>Action</th></tr></thead><tbody>'+data.map(x=>`<tr><td>${esc(x.student_name)}<br>${esc(x.email)}</td><td>${esc(x.component_name)}</td><td>${x.quantity}</td><td>${date(x.borrow_date)}</td><td>${date(x.return_date)}</td><td>${esc(x.status)}</td><td>${actions(x)}</td></tr>`).join('')+'</tbody></table>';}
+function actions(x){if(x.status==='Pending')return `<button onclick="act(${x.reservation_id},'approve')">Approve</button> <button onclick="act(${x.reservation_id},'reject')">Reject</button>`;if(x.status==='Approved')return `<button onclick="act(${x.reservation_id},'issue')">Mark Collected / Issue</button>`;if(x.status==='Issued')return `<button onclick="ret(${x.reservation_id})">Confirm Return</button>`;return '—';}
+async function act(id,what){const r=await fetch(`/api/admin/reservations/${id}/${what}`,{method:'POST'});const d=await r.json();alert(d.message);load();}
+async function ret(id){const condition=prompt('Returned component condition (Good / Needs Repair / Damaged):','Good');if(condition===null)return;const notes=prompt('Return notes (optional):','')||'';const r=await fetch(`/api/admin/reservations/${id}/return`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({condition_after_return:condition,notes})});const d=await r.json();alert(d.message);load();}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function date(v){return String(v||'').slice(0,10);}
+document.getElementById('logout').onclick=async e=>{e.preventDefault();await fetch('/logout',{method:'POST'});location.href='index.html';};load();
+</script></body></html>

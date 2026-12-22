@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><title>Student Login - ReuseLab</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>ReuseLab</h1><p>Student Login</p></header><main><h2>Student Login</h2>
+<form id="loginForm"><input type="email" name="email" placeholder="Enter Email" required><input type="password" name="password" placeholder="Enter Password" required><button>Login</button></form>
+<p>Don't have an account? <a href="register.html">Register</a></p><p><a href="admin-login.html">Admin login</a> | <a href="index.html">Home</a></p></main>
+<script>document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.currentTarget))});const d=await r.json();alert(d.message);if(d.success)location.href='index.html';});</script></body></html>
