@@ -1,15 +1,17 @@
+
 {
+  "name": "reuselab",
+  "version": "1.0.0",
+  "description": "ReuseLab - Project Component Reuse Exchange",
+  "main": "n1.js",
+  "scripts": {
+    "start": "node n1.js"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.4.0",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "init": "^0.1.2",
-    "mysql": "^2.18.1",
     "mysql2": "^3.27.0"
-  },
-  "scripts": {
-    "start": "node n1.js",
-    "setup-db": "node db1.js"
   }
 }
